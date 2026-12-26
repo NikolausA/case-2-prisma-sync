@@ -1,0 +1,11 @@
+.env
+node_modules
+dist
+.dsh/
+.env.*
+!.env.example
+!web/.env.example
+web/.next/
+web/tsconfig.tsbuildinfo
+.vscode/
+web/AGENTS.md

@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum WebhookStatus {
+  PENDING   @map("pending")
+  PROCESSED @map("processed")
+  FAILED    @map("failed")
+}
+
+model WebhookEvent {
+  id              Int           @id @default(autoincrement())
+  idempotencyKey  String        @unique
+  source          String        // amoCRM | bitrix24
+  eventType       String        // deal.created | contact.updated и т.д.
+  payload         Json
+  status          WebhookStatus @default(PENDING)
+  errorMessage    String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([source, eventType])
+  @@index([status])
+}
+
+model Deal {
+  id        Int        @id @default(autoincrement())
+  title     String
+  value     Float?
+  stage     String?
+  sourceId  String?    @unique // внешний ID сделки в amoCRM / Битрикс24
+  contacts  DealContact[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@index([sourceId])
+}
+
+model Contact {
+  id        Int        @id @default(autoincrement())
+  firstName String
+  lastName  String?
+  phone     String?
+  email     String?
+  sourceId  String?    @unique // внешний ID контакта в amoCRM / Битрикс24
+  deals     DealContact[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@index([sourceId])
+}
+
+model DealContact {
+  dealId    Int
+  contactId Int
+  deal      Deal      @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  contact   Contact   @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@id([dealId, contactId])
+  @@index([dealId])
+  @@index([contactId])
+}
