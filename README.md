@@ -1,3 +1,7 @@
+
+
+
+
 # Идемпотентный приём вебхуков CRM (PostgreSQL + Prisma + Next.js)
 
 Сервис принимает события из Битрикс24 и amoCRM (`POST /webhooks/sync`), проверяет подпись/токен запроса, защищает базу от повторной обработки дублей по `idempotencyKey`, сохраняет сделки и контакты в PostgreSQL через Prisma и показывает журнал событий в веб-панели на Next.js.
@@ -52,4 +56,4 @@ Node.js, TypeScript, Express, Zod, Prisma 5, PostgreSQL (Supabase), Next.js (App
 
 ## Видео-демо
 
-<!-- На следующем шаге вставим сюда встроенное видео с GitHub -->
+https://github.com/user-attachments/assets/092428b7-e089-4ca5-bb9e-3fedea137674
